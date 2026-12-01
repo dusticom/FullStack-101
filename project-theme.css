@@ -1,0 +1,49 @@
+/* Shared reading experience across the learning library. */
+html { scroll-padding-top: 5rem; }
+body { line-height: 1.8; }
+a, button, summary { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+:focus-visible { outline: 3px solid #4bb5ac; outline-offset: 3px; }
+pre, .code-block, .code-body { max-width: 100%; tab-size: 4; }
+img, svg { max-width: 100%; }
+nav { scrollbar-width: thin; }
+section { scroll-margin-top: 5rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
+@media screen {
+/* A calm, low-glare dark canvas for dark lessons. */
+body.theme-dark { background: #111a21; color: #dbe4e5; line-height: 1.8; }
+.theme-dark .hero { background: linear-gradient(135deg, #152832, #19353a); border-bottom-color: #345057; }
+.theme-dark .hero p, .theme-dark .section-sub, .theme-dark .chapter-header p { color: #b2c4c5; }
+.theme-dark .nav-sticky, .theme-dark > nav, .theme-dark .toolbar { background: #18262d; border-color: #34474c; }
+.theme-dark .nav-sticky a, .theme-dark > nav a { color: #bdcccc; }
+.theme-dark .nav-sticky a:hover, .theme-dark > nav a:hover { color: #e1faf4; }
+.theme-dark .card { border-radius: 14px; border-color: #34474c; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
+.theme-dark .chapter-header { border-radius: 14px; }
+.theme-dark pre, .theme-dark .code-body { line-height: 1.8; }
+
+/* Lighter pages keep their original teaching demos and semantic colours. */
+body.theme-light { background: #f3f6f3; color: #233b3b; line-height: 1.8; }
+.theme-light .card { border-color: #dbe6e0; box-shadow: 0 8px 24px rgba(31, 62, 53, .06); }
+.theme-light .nav-sticky { box-shadow: 0 2px 12px rgba(31, 62, 53, .05); }
+
+/* Course library */
+body.theme-home { --bg-color: #f3f6f3; --card-bg: #fff; --card-border: #dbe6e0; --text-primary: #1f3938; --text-secondary: #536c68; background: #f3f6f3; color: var(--text-primary); padding: clamp(2.5rem, 5vw, 4.5rem) 1.25rem; line-height: 1.75; }
+.theme-home header { margin-bottom: clamp(2.5rem, 5vw, 4rem); animation: none; }
+.theme-home h1 { color: #204740; background: none; -webkit-text-fill-color: currentColor; text-shadow: none; font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.25; }
+.theme-home .container { max-width: 1200px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; }
+.theme-home .card { animation: none; background: #fff; border: 1px solid #dbe6e0; border-radius: 16px; padding: 1.65rem; box-shadow: 0 6px 22px rgba(31, 62, 53, .05); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.theme-home .card:hover, .theme-home .card:focus-visible { transform: translateY(-3px); background: #fff; border-color: #a4c7b8; box-shadow: 0 12px 28px rgba(31, 62, 53, .1); }
+.theme-home .card::before { display: none; }
+.theme-home .icon-container { width: 54px; height: 54px; border-radius: 14px; font-size: 1.4rem; margin-bottom: 1.2rem; box-shadow: none; }
+.theme-home .card-title { color: #203d38; font-size: 1.3rem; }
+.theme-home .card-desc { color: #536c68; font-size: 1rem; }
+.theme-home .card-arrow { color: #24695d; opacity: 1; transform: none; font-weight: 700; }
+.theme-home footer { color: #536c68; }
+@media (max-width: 480px) {
+  body.theme-home { padding: 2rem 1rem; }
+  .theme-home .card { padding: 1.35rem; }
+}
+
+}

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&amp;display=swap">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>สื่อการสอน Laravel ฉบับสมบูรณ์</title>
@@ -14,7 +15,7 @@
   --shadow:0 4px 24px rgba(0,0,0,.08);
   --laravel:#FF2D20;--laravel-dark:#c0120b;
 }
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--light);color:var(--dark);line-height:1.75}
+body{font-family: "Chakra Petch", sans-serif;background:var(--light);color:var(--dark);line-height:1.75}
 
 /* HERO */
 .hero{background:linear-gradient(135deg,#1a0000 0%,#3d0000 30%,#1a0000 70%,#2d0000 100%);color:#fff;text-align:center;padding:76px 24px 58px;position:relative;overflow:hidden}
@@ -36,7 +37,7 @@ section{margin-bottom:64px;scroll-margin-top:60px}
 
 /* CHAPTER HEADER */
 .chapter-header{border-radius:var(--radius);padding:26px 30px;margin-bottom:26px;display:flex;align-items:center;gap:18px;color:#fff}
-.chapter-header .ch-num{font-size:3rem;font-weight:900;opacity:.22;line-height:1;min-width:60px;font-family:monospace}
+.chapter-header .ch-num{font-size:3rem;font-weight:900;opacity:.22;line-height:1;min-width:60px;font-family: "Chakra Petch", sans-serif}
 .chapter-header h2{font-size:1.45rem;font-weight:800;margin:0}
 .chapter-header p{font-size:.9rem;opacity:.75;margin-top:5px}
 .ch-red{background:linear-gradient(135deg,#7f1d1d,#dc2626)}
@@ -58,8 +59,8 @@ section{margin-bottom:64px;scroll-margin-top:60px}
 .card ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
 
 /* CODE */
-pre{background:var(--code-bg);color:#c9d1d9;border-radius:10px;padding:20px 22px;overflow-x:auto;font-size:.84rem;line-height:1.75;margin:14px 0;font-family:'Cascadia Code','Fira Code','Consolas',monospace;border:1px solid #21262d}
-.inline-code{background:#fef2f2;color:#c0120b;padding:2px 7px;border-radius:5px;font-family:monospace;font-size:.87em;border:1px solid #fecaca}
+pre{background:var(--code-bg);color:#c9d1d9;border-radius:10px;padding:20px 22px;overflow-x:auto;font-size:.84rem;line-height:1.75;margin:14px 0;font-family: "Chakra Petch", sans-serif;border:1px solid #21262d}
+.inline-code{background:#fef2f2;color:#c0120b;padding:2px 7px;border-radius:5px;font-family: "Chakra Petch", sans-serif;font-size:.87em;border:1px solid #fecaca}
 
 /* SYNTAX */
 .kw{color:#ff7b72}
@@ -102,7 +103,7 @@ tr:nth-child(even) td{background:#f8fafc}
 .fb-indigo{background:#4f46e5}.fb-slate{background:#475569}.fb-pink{background:#db2777}
 
 /* METHOD */
-.method{display:inline-block;padding:3px 10px;border-radius:5px;font-size:.78rem;font-weight:800;margin-right:6px;font-family:monospace}
+.method{display:inline-block;padding:3px 10px;border-radius:5px;font-size:.78rem;font-weight:800;margin-right:6px;font-family: "Chakra Petch", sans-serif}
 .get{background:#dcfce7;color:#166534}.post{background:#dbeafe;color:#1e40af}
 .put{background:#fef9c3;color:#854d0e}.patch{background:#fff7ed;color:#9a3412}
 .delete{background:#fee2e2;color:#991b1b}
@@ -115,12 +116,12 @@ tr:nth-child(even) td{background:#f8fafc}
 .step-body p,.step-body pre{font-size:.9rem}
 
 /* TREE */
-.tree{background:var(--code-bg);border:1px solid #21262d;border-radius:10px;padding:20px 22px;font-family:'Cascadia Code','Fira Code',monospace;font-size:.84rem;color:#c9d1d9;line-height:1.9}
+.tree{background:var(--code-bg);border:1px solid #21262d;border-radius:10px;padding:20px 22px;font-family: "Chakra Petch", sans-serif;font-size:.84rem;color:#c9d1d9;line-height:1.9}
 .tree .folder{color:#ffa657;font-weight:700}.tree .file{color:#79c0ff}.tree .cm2{color:#8b949e;font-style:italic}
 
 /* ARTISAN */
 .artisan-cmd{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#0d1117;border-radius:8px;margin:6px 0;border:1px solid #21262d}
-.artisan-cmd code{color:#7ee787;font-family:'Cascadia Code',monospace;font-size:.85rem;flex:1}
+.artisan-cmd code{color:#7ee787;font-family: "Chakra Petch", sans-serif;font-size:.85rem;flex:1}
 .artisan-cmd .desc{color:#8b949e;font-size:.82rem;white-space:nowrap}
 
 /* FOOTER */
@@ -132,6 +133,9 @@ footer span{color:#fff}
   .grid-2,.grid-3{grid-template-columns:1fr}
   .flow{flex-direction:column;align-items:flex-start}
 }
+
+/* Shared project typography */
+body, input, button, select, textarea, pre, code, kbd, samp { font-family: "Chakra Petch", sans-serif; }
 </style>
 </head>
 <body>

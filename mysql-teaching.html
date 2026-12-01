@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&amp;display=swap">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MySQL — สื่อการสอน</title>
@@ -22,7 +23,7 @@
     --pink: #f778ba;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.7; }
+  body { background: var(--bg); color: var(--text); font-family: "Chakra Petch", sans-serif; font-size: 15px; line-height: 1.7; }
 
   nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 1rem; display: flex; align-items: center; gap: .5rem; overflow-x: auto; height: 52px; }
   nav a { color: var(--muted); text-decoration: none; font-size: 13px; white-space: nowrap; padding: .3rem .6rem; border-radius: 6px; transition: all .2s; }
@@ -50,7 +51,7 @@
 
   .code-block { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; margin: .8rem 0; overflow: hidden; }
   .code-header { background: #1c2128; padding: .4rem .8rem; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-  .code-body { padding: 1rem; overflow-x: auto; white-space: pre; tab-size: 2; font-family: 'Consolas','Courier New',monospace; font-size: 13.5px; line-height: 1.8; }
+  .code-body { padding: 1rem; overflow-x: auto; white-space: pre; tab-size: 2; font-family: "Chakra Petch", sans-serif; font-size: 13.5px; line-height: 1.8; }
   .kw { color: #ff7b72; }
   .fn { color: #d2a8ff; }
   .str { color: #a5d6ff; }
@@ -91,7 +92,7 @@
   .flow-step .num { background: var(--mysql-orange); color: #000; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
   .flow-arrow { text-align: center; color: var(--muted); font-size: 11px; }
 
-  .tag { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; margin: 0 2px; font-family: monospace; }
+  .tag { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; margin: 0 2px; font-family: "Chakra Petch", sans-serif; }
   .tag-blue { background: #1a2a3a; color: #7cb9e8; border: 1px solid var(--mysql-blue); }
   .tag-orange { background: #2a1a00; color: #ffa657; border: 1px solid var(--mysql-orange); }
   .tag-green { background: #1a3a1a; color: #7ee787; border: 1px solid var(--green); }
@@ -100,6 +101,9 @@
 
   footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
   @media(max-width:600px) { .compare { grid-template-columns: 1fr; } }
+
+/* Shared project typography */
+body, input, button, select, textarea, pre, code, kbd, samp { font-family: "Chakra Petch", sans-serif; }
 </style>
 </head>
 <body>

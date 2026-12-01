@@ -712,7 +712,8 @@ updateReading();
 toc = ''.join(f'<a href="#{anchor}">{i:02} · {title}</a>' for i, (anchor, title, _) in enumerate(chapters, 1))
 refs = ''.join(f'<li><a href="{url}">{title}</a> — {description}</li>' for title, url, description in sources)
 output = f'''<!DOCTYPE html>
-<html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="th"><head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&amp;display=swap"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="สื่อการสอน Go ภาษาไทยอย่างละเอียด ตั้งแต่ syntax, struct, concurrency, testing จนถึง REST API เชื่อม MySQL พร้อมโปรเจกต์ CRUD และ Docker Compose">
 <title>Go (Golang) ตั้งแต่ Syntax ถึง REST API + MySQL | FullStack-101</title>
 <style>{css}
@@ -764,6 +765,9 @@ output = f'''<!DOCTYPE html>
   footer{{background:#161b22;border-top:1px solid #30363d}}
   @media(max-width:540px){{.hero{{padding:40px 18px}}.layout{{padding:24px 14px}}.chapter-heading{{padding:18px 16px}}.chapter-num{{font-size:2.3rem;min-width:45px}}}}
 }}
+
+/* Shared project typography */
+body, input, button, select, textarea, pre, code, kbd, samp { font-family: "Chakra Petch", sans-serif; }
 </style></head><body>
 <a class="skip" href="#content">ข้ามไปเนื้อหาบทเรียน</a>
 <header class="hero"><div class="eyebrow">FULLSTACK-101 / BACKEND LEARNING PATH</div><h1>Go จากพื้นฐาน<br>สู่ <span>API + MySQL</span></h1>

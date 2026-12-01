@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="th">
   <head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&amp;display=swap">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>สื่อการสอน CSS ฉบับสมบูรณ์</title>
@@ -32,11 +33,7 @@
       }
 
       body {
-        font-family:
-          "Segoe UI",
-          system-ui,
-          -apple-system,
-          sans-serif;
+        font-family: "Chakra Petch", sans-serif;
         background: var(--light);
         color: var(--dark);
         line-height: 1.7;
@@ -163,7 +160,7 @@
         color: #e2e8f0;
         border-radius: 10px;
         padding: 20px;
-        font-family: "Consolas", "Courier New", monospace;
+        font-family: "Chakra Petch", sans-serif;
         font-size: 0.87rem;
         line-height: 1.8;
         overflow-x: auto;
@@ -649,7 +646,7 @@
         background: var(--blue);
       }
       .spec-code {
-        font-family: monospace;
+        font-family: "Chakra Petch", sans-serif;
         font-size: 0.85rem;
         background: #f1f5f9;
         padding: 4px 10px;
@@ -699,7 +696,7 @@
         border-bottom: 1px solid var(--border);
       }
       tbody td:first-child {
-        font-family: monospace;
+        font-family: "Chakra Petch", sans-serif;
         color: var(--blue);
         font-weight: 700;
       }
@@ -743,7 +740,7 @@
       }
       .decision-table td:first-child {
         color: var(--dark);
-        font-family: inherit;
+        font-family: "Chakra Petch", sans-serif;
       }
 
       :focus-visible {
@@ -799,7 +796,10 @@
         .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
         .lesson-stack .card { padding: 18px; }
       }
-    </style>
+
+/* Shared project typography */
+body, input, button, select, textarea, pre, code, kbd, samp { font-family: "Chakra Petch", sans-serif; }
+</style>
   </head>
   <body>
     <!-- ══════════════════════════════════════════════════

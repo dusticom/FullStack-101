@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&amp;display=swap">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>สื่อการสอน Linux Command Line</title>
@@ -12,7 +13,7 @@
   --dark:#0f172a;--light:#f8fafc;--card:#fff;--border:#e2e8f0;
   --code-bg:#0d1117;--radius:12px;--shadow:0 4px 20px rgba(0,0,0,.07);
 }
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.75}
+body{font-family: "Chakra Petch", sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.75}
 
 /* HERO */
 .hero{background:linear-gradient(135deg,#0d1117 0%,#161b22 50%,#0d2137 100%);border-bottom:1px solid #21262d;text-align:center;padding:64px 24px 48px;position:relative;overflow:hidden}
@@ -55,7 +56,7 @@ section{margin-bottom:60px}
 .card ul{padding-left:18px;display:flex;flex-direction:column;gap:5px}
 
 /* CODE / TERMINAL */
-pre{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:18px 20px;overflow-x:auto;font-size:.84rem;line-height:1.75;margin:10px 0;font-family:'Cascadia Code','Fira Code','Consolas',monospace;border:1px solid #21262d}
+pre{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:18px 20px;overflow-x:auto;font-size:.84rem;line-height:1.75;margin:10px 0;font-family: "Chakra Petch", sans-serif;border:1px solid #21262d}
 .terminal{background:#000;border-radius:10px;overflow:hidden;margin:12px 0;border:1px solid #333}
 .terminal-bar{background:#1a1a1a;padding:10px 16px;display:flex;align-items:center;gap:8px}
 .terminal-bar span{width:12px;height:12px;border-radius:50%}
@@ -75,7 +76,7 @@ pre{background:#0d1117;color:#c9d1d9;border-radius:8px;padding:18px 20px;overflo
 .var{color:#c9d1d9}.op{color:#ff7b72}
 
 /* INLINE CODE */
-.ic{background:#21262d;color:#79c0ff;padding:2px 7px;border-radius:5px;font-family:'Cascadia Code','Fira Code',monospace;font-size:.86em}
+.ic{background:#21262d;color:#79c0ff;padding:2px 7px;border-radius:5px;font-family: "Chakra Petch", sans-serif;font-size:.86em}
 
 /* GRID */
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
@@ -94,18 +95,18 @@ table{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0}
 th{background:#1c2128;padding:9px 13px;text-align:left;font-weight:700;color:#8b949e;border:1px solid #21262d}
 td{padding:9px 13px;border:1px solid #21262d;vertical-align:top;color:#c9d1d9}
 tr:nth-child(even) td{background:#161b22}
-td code,th code{font-family:'Cascadia Code','Fira Code',monospace;font-size:.85em;color:#79c0ff}
+td code,th code{font-family: "Chakra Petch", sans-serif;font-size:.85em;color:#79c0ff}
 
 /* CMD TABLE */
 .cmd-table td:first-child code{color:#10b981}
 
 /* PERMISSION BOX */
-.perm-box{display:flex;gap:4px;align-items:center;font-family:monospace;font-size:1.1rem;padding:12px 16px;background:#0d1117;border-radius:8px;border:1px solid #21262d;margin:10px 0;flex-wrap:wrap;gap:2px}
+.perm-box{display:flex;gap:4px;align-items:center;font-family: "Chakra Petch", sans-serif;font-size:1.1rem;padding:12px 16px;background:#0d1117;border-radius:8px;border:1px solid #21262d;margin:10px 0;flex-wrap:wrap;gap:2px}
 .p-dash{color:#484f58}.p-r{color:#ffa657}.p-w{color:#ef4444}.p-x{color:#10b981}.p-grp{display:flex;gap:0}
 .p-label{font-size:.75rem;color:#484f58;margin-right:12px;margin-left:4px;align-self:center}
 
 /* PIPE FLOW */
-.pipe-flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px 16px;margin:10px 0;font-family:monospace;font-size:.88rem}
+.pipe-flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px 16px;margin:10px 0;font-family: "Chakra Petch", sans-serif;font-size:.88rem}
 .pf-box{background:#1c2128;border:1px solid #21262d;padding:7px 14px;border-radius:6px;color:#c9d1d9}
 .pf-pipe{color:#10b981;padding:0 10px;font-size:1.1rem;font-weight:700}
 .pf-redir{color:#ffa657;padding:0 8px;font-size:1.1rem}
@@ -115,6 +116,9 @@ footer{background:#0d1117;border-top:1px solid #21262d;color:#484f58;text-align:
 footer strong{color:#8b949e}
 
 @media(max-width:600px){.grid-2,.grid-3{grid-template-columns:1fr}}
+
+/* Shared project typography */
+body, input, button, select, textarea, pre, code, kbd, samp { font-family: "Chakra Petch", sans-serif; }
 </style>
 </head>
 <body>

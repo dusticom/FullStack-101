@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&amp;display=swap">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SQL - สื่อการสอน</title>
@@ -21,7 +22,7 @@
     --pink: #f778ba;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; font-size: 15px; line-height: 1.7; }
+  body { background: var(--bg); color: var(--text); font-family: "Chakra Petch", sans-serif; font-size: 15px; line-height: 1.7; }
 
   /* NAV */
   nav { position: sticky; top: 0; z-index: 100; background: rgba(13,17,23,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 1rem; display: flex; align-items: center; gap: .5rem; overflow-x: auto; height: 52px; }
@@ -56,7 +57,7 @@
   /* CODE BLOCK */
   .code-block { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; margin: .8rem 0; overflow: hidden; }
   .code-header { background: #1c2128; padding: .4rem .8rem; font-size: 11px; color: var(--muted); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-  .code-body { padding: 1rem; overflow-x: auto; white-space: pre; tab-size: 2; font-family: 'Consolas', 'Courier New', monospace; font-size: 13.5px; line-height: 1.8; }
+  .code-body { padding: 1rem; overflow-x: auto; white-space: pre; tab-size: 2; font-family: "Chakra Petch", sans-serif; font-size: 13.5px; line-height: 1.8; }
   .kw { color: #ff7b72; } /* keyword */
   .fn { color: #d2a8ff; } /* function/type */
   .str { color: #a5d6ff; } /* string */
@@ -86,7 +87,7 @@
   tr:hover td { background: rgba(255,255,255,.03); }
 
   /* SQL TYPE BADGES */
-  .sql-badge { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; margin: 0 2px; font-family: monospace; }
+  .sql-badge { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 11px; font-weight: 700; margin: 0 2px; font-family: "Chakra Petch", sans-serif; }
   .sql-select { background: #1f4068; color: #7cb9e8; border: 1px solid #336791; }
   .sql-insert { background: #1a3a1a; color: #7ee787; border: 1px solid #3fb950; }
   .sql-update { background: #3a2a00; color: #ffc; border: 1px solid #d29922; }
@@ -122,11 +123,14 @@
   .order-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .5rem; margin: .8rem 0; }
   .order-item { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: .7rem; text-align: center; font-size: 12px; }
   .order-item .step { font-size: 18px; font-weight: 700; color: var(--accent2); }
-  .order-item .name { font-family: monospace; color: var(--orange); margin-top: .2rem; }
+  .order-item .name { font-family: "Chakra Petch", sans-serif; color: var(--orange); margin-top: .2rem; }
   .order-item .desc { color: var(--muted); font-size: 11px; margin-top: .2rem; }
 
   footer { text-align: center; padding: 2rem; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
   @media(max-width:600px) { .compare { grid-template-columns: 1fr; } }
+
+/* Shared project typography */
+body, input, button, select, textarea, pre, code, kbd, samp { font-family: "Chakra Petch", sans-serif; }
 </style>
 </head>
 <body>

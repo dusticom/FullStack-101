@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600;700&amp;display=swap">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>สื่อการสอน NestJS</title>
@@ -11,7 +12,7 @@
   --red:#ef4444;--purple:#8b5cf6;--cyan:#06b6d4;--pink:#ec4899;
   --card:#1c2128;--border:#30363d;--code:#0d1117;--radius:12px;--shadow:0 4px 20px rgba(0,0,0,.3);
 }
-body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.75}
+body{font-family: "Chakra Petch", sans-serif;background:#0d1117;color:#c9d1d9;line-height:1.75}
 
 .hero{background:linear-gradient(135deg,#0d1117 0%,#1a0008 60%,#200010 100%);border-bottom:2px solid #e0234e33;text-align:center;padding:68px 24px 52px;position:relative;overflow:hidden}
 .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(224,35,78,.15),transparent 65%)}
@@ -31,7 +32,7 @@ section{margin-bottom:62px}
 
 .chapter-header{border-radius:var(--radius);padding:22px 28px;margin-bottom:22px;display:flex;align-items:center;gap:18px;border:1px solid #30363d;position:relative;overflow:hidden}
 .chapter-header::before{content:'';position:absolute;top:0;right:0;width:200px;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.03));pointer-events:none}
-.ch-num{font-size:3rem;font-weight:900;opacity:.18;line-height:1;min-width:60px;color:#fff;font-family:monospace}
+.ch-num{font-size:3rem;font-weight:900;opacity:.18;line-height:1;min-width:60px;color:#fff;font-family: "Chakra Petch", sans-serif}
 .chapter-header h2{font-size:1.38rem;font-weight:800;color:#fff;margin:0}
 .chapter-header p{font-size:.87rem;color:#8b949e;margin-top:5px}
 .ch-nest{background:linear-gradient(135deg,#1a0008,#3a0018);border-color:#e0234e33}
@@ -51,8 +52,8 @@ section{margin-bottom:62px}
 .card p,.card li{font-size:.92rem;color:#8b949e;line-height:1.7}
 .card ul,.card ol{padding-left:18px;display:flex;flex-direction:column;gap:5px}
 
-pre{background:var(--code);color:#c9d1d9;border-radius:8px;padding:18px 20px;overflow-x:auto;font-size:.84rem;line-height:1.75;margin:10px 0;font-family:'Cascadia Code','Fira Code','Consolas',monospace;border:1px solid #21262d}
-.ic{background:#21262d;color:#79c0ff;padding:2px 7px;border-radius:5px;font-family:'Cascadia Code','Fira Code',monospace;font-size:.85em}
+pre{background:var(--code);color:#c9d1d9;border-radius:8px;padding:18px 20px;overflow-x:auto;font-size:.84rem;line-height:1.75;margin:10px 0;font-family: "Chakra Petch", sans-serif;border:1px solid #21262d}
+.ic{background:#21262d;color:#79c0ff;padding:2px 7px;border-radius:5px;font-family: "Chakra Petch", sans-serif;font-size:.85em}
 
 /* syntax */
 .kw{color:#ff7b72}.str{color:#a5d6ff}.fn{color:#d2a8ff}.cm{color:#484f58;font-style:italic}
@@ -81,7 +82,7 @@ table{width:100%;border-collapse:collapse;font-size:.88rem;margin:12px 0}
 th{background:#1c2128;padding:9px 13px;text-align:left;font-weight:700;color:#8b949e;border:1px solid #30363d}
 td{padding:9px 13px;border:1px solid #30363d;vertical-align:top;color:#c9d1d9}
 tr:nth-child(even) td{background:#161b22}
-td code{color:#79c0ff;font-family:'Cascadia Code','Fira Code',monospace;font-size:.85em}
+td code{color:#79c0ff;font-family: "Chakra Petch", sans-serif;font-size:.85em}
 
 .compare{display:grid;grid-template-columns:1fr 1fr;border:1px solid #30363d;border-radius:var(--radius);overflow:hidden;margin:12px 0}
 .compare-col:first-child{border-right:1px solid #30363d}
@@ -101,14 +102,14 @@ td code{color:#79c0ff;font-family:'Cascadia Code','Fira Code',monospace;font-siz
 .fb-y{background:#3d2e00;color:#fef08a}
 .fa{color:#f9a8b8;font-size:1.1rem;padding:0 4px}
 
-.file-tree{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px 20px;font-family:'Cascadia Code','Fira Code',monospace;font-size:.83rem;line-height:1.9}
+.file-tree{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:16px 20px;font-family: "Chakra Petch", sans-serif;font-size:.83rem;line-height:1.9}
 .ft-dir{color:#2496ed;font-weight:700}.ft-file{color:#c9d1d9}
 .ft-imp{color:#e0234e;font-weight:700}.ft-cm{color:#484f58;font-style:italic}
 
 /* Decorator Tag */
-.dtag{display:inline-block;background:rgba(224,35,78,.15);border:1px solid rgba(224,35,78,.3);color:#fda4af;padding:1px 9px;border-radius:5px;font-family:monospace;font-size:.8rem;font-weight:700;margin:2px}
+.dtag{display:inline-block;background:rgba(224,35,78,.15);border:1px solid rgba(224,35,78,.3);color:#fda4af;padding:1px 9px;border-radius:5px;font-family: "Chakra Petch", sans-serif;font-size:.8rem;font-weight:700;margin:2px}
 /* Lifecycle Badge */
-.lbadge{display:inline-block;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:#93c5fd;padding:2px 10px;border-radius:5px;font-size:.8rem;font-weight:700;margin:2px;font-family:monospace}
+.lbadge{display:inline-block;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);color:#93c5fd;padding:2px 10px;border-radius:5px;font-size:.8rem;font-weight:700;margin:2px;font-family: "Chakra Petch", sans-serif}
 
 footer{background:#0d1117;border-top:1px solid #21262d;color:#484f58;text-align:center;padding:32px;font-size:.85rem}
 footer strong{color:#8b949e}
@@ -118,6 +119,9 @@ footer strong{color:#8b949e}
   .compare{grid-template-columns:1fr}
   .compare-col:first-child{border-right:none;border-bottom:1px solid #30363d}
 }
+
+/* Shared project typography */
+body, input, button, select, textarea, pre, code, kbd, samp { font-family: "Chakra Petch", sans-serif; }
 </style>
 </head>
 <body>

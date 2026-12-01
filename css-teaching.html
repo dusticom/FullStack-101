@@ -1350,19 +1350,19 @@
         <div class="grid-2">
           <article class="card">
             <h3>2. calc() — คำนวณขนาด</h3>
-            <pre class="code-block lesson-code"><code>.panel {
-  width: calc(100% - 2rem);
-  margin-inline: auto;
+            <pre class="code-block lesson-code"><code><span class="c-sel">.panel</span> {
+  <span class="c-prop">width</span>: <span class="c-unit">calc</span>(<span class="c-num">100%</span> - <span class="c-num">2rem</span>);
+  <span class="c-prop">margin-inline</span>: <span class="c-val">auto</span>;
 }</code></pre>
             <p>ถ้าพื้นที่อ้างอิงกว้าง 800px และ 1rem = 16px ผลคือ 768px เหมาะกับการหักระยะขอบออกจากพื้นที่ที่ยืดหยุ่น โดย % อ้างอิงตาม property เช่น width มักอ้างอิงความกว้างของ containing block</p>
             <p>ใส่ช่องว่างรอบ <code>+</code> และ <code>-</code> เสมอ เช่น <code>calc(100% - 2rem)</code> ไม่ใช่ <code>calc(100%-2rem)</code> และไม่บวกค่าคนละชนิดอย่าง <code>10px + 1s</code></p>
           </article>
           <article class="card">
             <h3>3. min() / max() — เลือกค่าที่เล็ก / ใหญ่กว่า</h3>
-            <pre class="code-block lesson-code"><code>.container-demo {
-  width: min(100% - 2rem, 60rem);
-  margin-inline: auto;
-  padding: max(1rem, 2vw);
+            <pre class="code-block lesson-code"><code><span class="c-sel">.container-demo</span> {
+  <span class="c-prop">width</span>: <span class="c-unit">min</span>(<span class="c-num">100%</span> - <span class="c-num">2rem</span>, <span class="c-num">60rem</span>);
+  <span class="c-prop">margin-inline</span>: <span class="c-val">auto</span>;
+  <span class="c-prop">padding</span>: <span class="c-unit">max</span>(<span class="c-num">1rem</span>, <span class="c-num">2vw</span>);
 }</code></pre>
             <p><code>min()</code> จำกัดความกว้างไม่ให้เกิน 60rem แต่หดตามพื้นที่ได้ ส่วน <code>max()</code> ทำให้ padding ไม่น้อยกว่า 1rem ทั้งสองรับนิพจน์คำนวณได้โดยไม่ต้องครอบ calc() อีกชั้น</p>
             <p>ระวัง <code>width: max(100%, 60rem)</code> จะบังคับให้กว้างอย่างน้อย 60rem และอาจล้นจอมือถือ</p>
@@ -1370,8 +1370,8 @@
         </div>
         <div class="card">
           <h3>4. clamp(minimum, preferred, maximum) — ยืดหยุ่นอย่างมีขอบเขต</h3>
-          <pre class="code-block lesson-code"><code>.title { font-size: clamp(1.5rem, 1rem + 2vw, 3rem); }
-.card-demo { padding: clamp(0.75rem, 2vw, 1.5rem); }</code></pre>
+          <pre class="code-block lesson-code"><code><span class="c-sel">.title</span> { <span class="c-prop">font-size</span>: <span class="c-unit">clamp</span>(<span class="c-num">1.5rem</span>, <span class="c-num">1rem</span> + <span class="c-num">2vw</span>, <span class="c-num">3rem</span>); }
+<span class="c-sel">.card-demo</span> { <span class="c-prop">padding</span>: <span class="c-unit">clamp</span>(<span class="c-num">0.75rem</span>, <span class="c-num">2vw</span>, <span class="c-num">1.5rem</span>); }</code></pre>
           <p>ค่ากลางเปลี่ยนตาม viewport แต่ไม่ต่ำกว่าค่าแรกและไม่สูงกว่าค่าสุดท้าย เมื่อ 1rem = 16px หัวข้อจะมีขนาด 24px ที่ viewport 320px, 32px ที่ 800px และ 48px ที่ 1600px ควรกำหนด minimum ≤ maximum และทดสอบการซูมด้วย ไม่ใช้ vw อย่างเดียวกับข้อความ</p>
           <div class="function-preview">
             <div class="function-bar">ตัวอย่างจริง: width: min(100%, 28rem);<br />padding: clamp(0.75rem, 2vw, 1.5rem);</div>
@@ -1381,22 +1381,22 @@
         <div class="grid-2">
           <article class="card">
             <h3>5. var() — อ่าน Custom Property</h3>
-            <pre class="code-block lesson-code"><code>:root { --space: 1rem; --brand: #4338ca; }
-.card-demo {
-  padding: calc(var(--space) * 2);
-  color: var(--text-color, #0f172a);
-  border: 1px solid var(--brand);
+            <pre class="code-block lesson-code"><code>:<span class="c-val">root</span> { <span class="c-prop">--space</span>: <span class="c-num">1rem</span>; <span class="c-prop">--brand</span>: <span class="c-val">#4338ca</span>; }
+<span class="c-sel">.card-demo</span> {
+  <span class="c-prop">padding</span>: <span class="c-unit">calc</span>(<span class="c-unit">var</span>(<span class="c-prop">--space</span>) * <span class="c-num">2</span>);
+  <span class="c-prop">color</span>: <span class="c-unit">var</span>(<span class="c-prop">--text-color</span>, <span class="c-val">#0f172a</span>);
+  <span class="c-prop">border</span>: <span class="c-num">1px</span> <span class="c-val">solid</span> <span class="c-unit">var</span>(<span class="c-prop">--brand</span>);
 }</code></pre>
             <p><code>--space</code> คือชื่อตัวแปร ส่วน <code>var()</code> ใช้อ่านค่า และ argument หลัง comma คือ fallback เมื่อ custom property ใช้ไม่ได้ เช่น ยังไม่ได้กำหนดไว้ อ่านเรื่อง scope และ inheritance ต่อใน <a href="#variables">บท Variables</a></p>
             <p>fallback ไม่ใช่ตัวตรวจชนิดค่า: ถ้า <code>--text-color: 20px</code> มีค่าอยู่แล้ว <code>color: var(--text-color, red)</code> จะไม่ได้เปลี่ยนเป็น red แต่ declaration จะใช้ไม่ได้หลังแทนค่า</p>
           </article>
           <article class="card">
             <h3>6. repeat() + minmax() — กำหนด Grid tracks</h3>
-            <pre class="code-block lesson-code"><code>.cards {
-  display: grid;
-  grid-template-columns:
-    repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: 1rem;
+            <pre class="code-block lesson-code"><code><span class="c-sel">.cards</span> {
+  <span class="c-prop">display</span>: <span class="c-val">grid</span>;
+  <span class="c-prop">grid-template-columns</span>:
+    <span class="c-unit">repeat</span>(<span class="c-val">auto-fit</span>, <span class="c-unit">minmax</span>(<span class="c-unit">min</span>(<span class="c-num">100%</span>, <span class="c-num">14rem</span>), <span class="c-num">1fr</span>));
+  <span class="c-prop">gap</span>: <span class="c-num">1rem</span>;
 }</code></pre>
             <p><code>repeat()</code> ลดการเขียน track ซ้ำ; <code>auto-fit</code> จัดจำนวนคอลัมน์ที่พอดีและยุบ track ว่าง ส่วน <code>minmax()</code> กำหนดขนาดต่ำสุดและสูงสุดของแต่ละ track</p>
             <p>ในตัวอย่าง track เริ่มที่ 14rem แต่ยอมเล็กลงเมื่อพื้นที่แคบกว่า ด้วย <code>min(100%, 14rem)</code> แล้วแบ่งพื้นที่ที่เหลือด้วย <code>1fr</code> ต่างจาก <code>min()</code> ที่เลือกค่าเดียว และใช้ <code>minmax()</code> กับ width โดยตรงไม่ได้</p>
@@ -1404,27 +1404,27 @@
         </div>
         <div class="card">
           <h3>7. Functions กลุ่มสี ภาพ และการแปลงรูป</h3>
-          <pre class="code-block lesson-code"><code>.banner {
-  color: rgb(15 23 42);
-  background: linear-gradient(135deg, #e0e7ff, #d1fae5);
-  border-color: hsl(230 70% 50% / 0.5);
+          <pre class="code-block lesson-code"><code><span class="c-sel">.banner</span> {
+  <span class="c-prop">color</span>: <span class="c-unit">rgb</span>(<span class="c-num">15</span> <span class="c-num">23</span> <span class="c-num">42</span>);
+  <span class="c-prop">background</span>: <span class="c-unit">linear-gradient</span>(<span class="c-num">135</span>deg, <span class="c-val">#e0e7ff</span>, <span class="c-val">#d1fae5</span>);
+  <span class="c-prop">border-color</span>: <span class="c-unit">hsl</span>(<span class="c-num">230</span> <span class="c-num">70%</span> <span class="c-num">50%</span> / <span class="c-num">0.5</span>);
 }
-.photo { background-image: url("images/cover.jpg"); }
-.badge-demo { transform: translateY(-4px) rotate(3deg); }
-.blur-demo { filter: blur(2px); }</code></pre>
+<span class="c-sel">.photo</span> { <span class="c-prop">background-image</span>: <span class="c-unit">url</span>(<span class="c-val">&quot;images/cover.jpg&quot;</span>); }
+<span class="c-sel">.badge-demo</span> { <span class="c-prop">transform</span>: <span class="c-unit">translateY</span>(-<span class="c-num">4px</span>) <span class="c-unit">rotate</span>(<span class="c-num">3</span>deg); }
+<span class="c-sel">.blur-demo</span> { <span class="c-prop">filter</span>: <span class="c-unit">blur</span>(<span class="c-num">2px</span>); }</code></pre>
           <p><code>rgb()</code> / <code>hsl()</code> ให้ค่าสี, <code>linear-gradient()</code> ให้ภาพจึงใช้กับ background-image ได้แต่ใช้กับ color ไม่ได้, <code>url()</code> อ้างไฟล์ (ตัวอย่างต้องมีภาพตาม path) ส่วน transform เปลี่ยนภาพที่เห็นโดยไม่ได้ย้ายพื้นที่เดิมใน document flow จึงไม่ใช้แทนการจัด layout หลัก</p>
         </div>
         <div class="card">
           <h3>ลองทำ: กล่องอ่านบทความ</h3>
           <p>กำหนดให้กล่องห่างขอบรวม 2rem, กว้างไม่เกิน 65ch, หัวข้อปรับขนาดระหว่าง 1.5–2.5rem และใช้ตัวแปรกำหนดระยะห่าง ลองอธิบายว่าแต่ละ function แก้ปัญหาอะไร ก่อนเปิดเฉลย</p>
           <details><summary>ดูแนวทางเฉลย</summary>
-            <pre class="code-block lesson-code"><code>.reading {
-  --space: 1rem;
-  width: min(100% - 2rem, 65ch);
-  margin-inline: auto;
-  padding: var(--space);
+            <pre class="code-block lesson-code"><code><span class="c-sel">.reading</span> {
+  <span class="c-prop">--space</span>: <span class="c-num">1rem</span>;
+  <span class="c-prop">width</span>: <span class="c-unit">min</span>(<span class="c-num">100%</span> - <span class="c-num">2rem</span>, <span class="c-num">65ch</span>);
+  <span class="c-prop">margin-inline</span>: <span class="c-val">auto</span>;
+  <span class="c-prop">padding</span>: <span class="c-unit">var</span>(<span class="c-prop">--space</span>);
 }
-.reading h1 { font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); }</code></pre>
+<span class="c-sel">.reading</span> <span class="c-val">h1</span> { <span class="c-prop">font-size</span>: <span class="c-unit">clamp</span>(<span class="c-num">1.5rem</span>, <span class="c-num">1rem</span> + <span class="c-num">2vw</span>, <span class="c-num">2.5rem</span>); }</code></pre>
             <p>min() จำกัดความกว้าง, var() รวมค่าระยะห่าง และ clamp() จำกัดขนาดตัวอักษร โดย ch อิงความกว้างของ glyph “0” ในฟอนต์ จึงไม่ใช่การรับประกันจำนวนตัวอักษรไทยต่อบรรทัด</p>
           </details>
         </div>
@@ -1464,15 +1464,15 @@
           </article>
           <article class="card">
             <h3>3. ใช้ระบบระยะห่างที่สม่ำเสมอ</h3>
-            <pre class="code-block lesson-code"><code>:root {
-  --space-1: 0.5rem;
-  --space-2: 1rem;
-  --space-3: 1.5rem;
-  --space-4: 2rem;
+            <pre class="code-block lesson-code"><code>:<span class="c-val">root</span> {
+  <span class="c-prop">--space-1</span>: <span class="c-num">0.5rem</span>;
+  <span class="c-prop">--space-2</span>: <span class="c-num">1rem</span>;
+  <span class="c-prop">--space-3</span>: <span class="c-num">1.5rem</span>;
+  <span class="c-prop">--space-4</span>: <span class="c-num">2rem</span>;
 }
-.cards { gap: var(--space-2); }
-.card-demo { padding: var(--space-3); }
-.section-demo { padding-block: var(--space-4); }</code></pre>
+<span class="c-sel">.cards</span> { <span class="c-prop">gap</span>: <span class="c-unit">var</span>(<span class="c-prop">--space-2</span>); }
+<span class="c-sel">.card-demo</span> { <span class="c-prop">padding</span>: <span class="c-unit">var</span>(<span class="c-prop">--space-3</span>); }
+<span class="c-sel">.section-demo</span> { <span class="c-prop">padding-block</span>: <span class="c-unit">var</span>(<span class="c-prop">--space-4</span>); }</code></pre>
             <p>ใช้ gap คุมระยะระหว่างลูก, padding คุมพื้นที่ภายใน และ margin คุมระยะภายนอก เลือกชุดระยะให้เหมาะกับงาน ตัวเลขนี้เป็นจุดเริ่มต้น ไม่ใช่กฎตายตัว</p>
           </article>
         </div>
@@ -1488,25 +1488,25 @@
         </div>
         <div class="card">
           <h3>5. ตัวอย่างโครงหน้าแบบ Mobile first</h3>
-          <pre class="code-block lesson-code"><code>&lt;div class="page-shell"&gt;
-  &lt;header class="page-header"&gt;ชื่อเว็บไซต์&lt;/header&gt;
-  &lt;nav aria-label="บทเรียน"&gt;รายการบทเรียน&lt;/nav&gt;
-  &lt;main&gt;&lt;h1&gt;เรียน CSS&lt;/h1&gt;&lt;p&gt;เนื้อหาบทเรียน&lt;/p&gt;&lt;/main&gt;
-  &lt;footer class="page-footer"&gt;แหล่งอ้างอิง&lt;/footer&gt;
-&lt;/div&gt;</code></pre>
-          <pre class="code-block lesson-code"><code>* { box-sizing: border-box; }
-.page-shell {
-  width: min(100% - 2rem, 70rem);
-  margin-inline: auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
+          <pre class="code-block lesson-code"><code><span class="c-sel">&lt;div</span> <span class="c-prop">class</span>=<span class="c-val">&quot;page-shell&quot;</span><span class="c-sel">&gt;</span>
+  <span class="c-sel">&lt;header</span> <span class="c-prop">class</span>=<span class="c-val">&quot;page-header&quot;</span><span class="c-sel">&gt;</span>ชื่อเว็บไซต์<span class="c-sel">&lt;/header</span><span class="c-sel">&gt;</span>
+  <span class="c-sel">&lt;nav</span> <span class="c-prop">aria-label</span>=<span class="c-val">&quot;บทเรียน&quot;</span><span class="c-sel">&gt;</span>รายการบทเรียน<span class="c-sel">&lt;/nav</span><span class="c-sel">&gt;</span>
+  <span class="c-sel">&lt;main</span><span class="c-sel">&gt;</span><span class="c-sel">&lt;h1</span><span class="c-sel">&gt;</span>เรียน CSS<span class="c-sel">&lt;/h1</span><span class="c-sel">&gt;</span><span class="c-sel">&lt;p</span><span class="c-sel">&gt;</span>เนื้อหาบทเรียน<span class="c-sel">&lt;/p</span><span class="c-sel">&gt;</span><span class="c-sel">&lt;/main</span><span class="c-sel">&gt;</span>
+  <span class="c-sel">&lt;footer</span> <span class="c-prop">class</span>=<span class="c-val">&quot;page-footer&quot;</span><span class="c-sel">&gt;</span>แหล่งอ้างอิง<span class="c-sel">&lt;/footer</span><span class="c-sel">&gt;</span>
+<span class="c-sel">&lt;/div</span><span class="c-sel">&gt;</span></code></pre>
+          <pre class="code-block lesson-code"><code>* { <span class="c-prop">box-sizing</span>: <span class="c-val">border-box</span>; }
+<span class="c-sel">.page-shell</span> {
+  <span class="c-prop">width</span>: <span class="c-unit">min</span>(<span class="c-num">100%</span> - <span class="c-num">2rem</span>, <span class="c-num">70rem</span>);
+  <span class="c-prop">margin-inline</span>: <span class="c-val">auto</span>;
+  <span class="c-prop">display</span>: <span class="c-val">grid</span>;
+  <span class="c-prop">grid-template-columns</span>: <span class="c-unit">minmax</span>(<span class="c-num">0</span>, <span class="c-num">1fr</span>);
+  <span class="c-prop">gap</span>: <span class="c-num">1.5rem</span>;
 }
-.page-shell > * { min-width: 0; overflow-wrap: anywhere; }
-img { max-width: 100%; height: auto; }
-@media (min-width: 48rem) {
-  .page-shell { grid-template-columns: 14rem minmax(0, 1fr); }
-  .page-header, .page-footer { grid-column: 1 / -1; }
+<span class="c-sel">.page-shell</span> &gt; * { <span class="c-prop">min-width</span>: <span class="c-num">0</span>; <span class="c-prop">overflow-wrap</span>: <span class="c-val">anywhere</span>; }
+<span class="c-val">img</span> { <span class="c-prop">max-width</span>: <span class="c-num">100%</span>; <span class="c-prop">height</span>: <span class="c-val">auto</span>; }
+<span class="c-sel">@media</span> (<span class="c-prop">min-width</span>: <span class="c-num">48rem</span>) {
+  <span class="c-sel">.page-shell</span> { <span class="c-prop">grid-template-columns</span>: <span class="c-num">14rem</span> <span class="c-unit">minmax</span>(<span class="c-num">0</span>, <span class="c-num">1fr</span>); }
+  <span class="c-sel">.page-header</span>, <span class="c-sel">.page-footer</span> { <span class="c-prop">grid-column</span>: <span class="c-num">1</span> / -<span class="c-num">1</span>; }
 }</code></pre>
           <p>เริ่มหนึ่งคอลัมน์ก่อน เมื่อมีที่พอจึงแยก navigation กับ main ค่า 48rem เป็น breakpoint ของตัวอย่างนี้ ควรปรับตามเนื้อหาจริง ไม่จำเป็นต้องตรงรุ่นมือถือ และไม่ตั้ง height คงที่ให้พื้นที่ข้อความ</p>
         </div>

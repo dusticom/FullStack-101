@@ -124,10 +124,10 @@ footer strong{color:#fff}
   <h1>⚡ Next.js + Redux + TypeScript</h1>
   <p>สื่อการสอนฉบับสมบูรณ์ — ตั้งแต่พื้นฐานถึง Production</p>
   <div class="badge-row">
-    <span class="badge">Next.js 14+</span>
+    <span class="badge">Next.js 16</span>
     <span class="badge">Redux Toolkit</span>
     <span class="badge">TypeScript 5</span>
-    <span class="badge">React 18</span>
+    <span class="badge">React 19</span>
     <span class="badge">App Router</span>
   </div>
 </div>
@@ -144,6 +144,7 @@ footer strong{color:#fff}
   <a href="#redux-toolkit">Redux Toolkit</a>
   <a href="#redux-nextjs">Redux + Next.js</a>
   <a href="#patterns">Best Practices</a>
+  <a href="#nextjs-styling">การใช้ Style</a>
 </nav>
 
 <div class="container">
@@ -442,11 +443,12 @@ footer strong{color:#fff}
 
   <div class="callout info">
     <span class="icon">🏗️</span>
-    <div><strong>Next.js App Router (v13+)</strong> — ใช้โฟลเดอร์ <span class="inline-code">app/</span> แทน <span class="inline-code">pages/</span> รองรับ Server Components, Streaming และ Layouts ที่ซ้อนกันได้</div>
+    <div><strong>Next.js 16 App Router</strong> — ใช้โฟลเดอร์ <span class="inline-code">app/</span> รองรับ Server Components, Streaming และ Layouts ที่ซ้อนกันได้ โดย Pages Router ยังใช้งานได้</div>
   </div>
 
   <div class="card">
     <h3>🚀 สร้างโปรเจกต์</h3>
+    <p>ใช้ Node.js 20.9 ขึ้นไป ตัวอย่างนี้เลือก <span class="inline-code">src/</span> และ App Router; คำสั่ง <span class="inline-code">@latest</span> จะติดตั้งรุ่นล่าสุดที่มี ณ เวลาที่รัน</p>
 <pre><span class="cm"># สร้างโปรเจกต์ Next.js + TypeScript</span>
 npx create-next-app@latest my-app \
   --typescript \
@@ -454,6 +456,9 @@ npx create-next-app@latest my-app \
   --app \
   --src-dir \
   --import-alias <span class="str">"@/*"</span>
+cd my-app
+npm run dev
+<span class="cm"># เปิด http://localhost:3000</span>
 
 <span class="cm"># โครงสร้างไฟล์</span>
 my-app/
@@ -505,7 +510,9 @@ my-app/
   )
 }
 
-<span class="cm">// Client Component — ต้องใส่ "use client"</span>
+</pre>
+      <p>ตัวอย่างต่อไปอยู่คนละไฟล์ โดย directive ต้องอยู่ก่อน import:</p>
+<pre><span class="cm">// src/components/Counter.tsx</span>
 <span class="str">"use client"</span>
 
 <span class="imp">import</span> { useState } <span class="kw">from</span> <span class="str">'react'</span>
@@ -572,27 +579,26 @@ my-app/
     <div class="card">
       <h3>🔀 Dynamic Routes</h3>
 <pre><span class="cm">// app/blog/[slug]/page.tsx</span>
-<span class="kw">interface</span> <span class="type">PageProps</span> {
-  params: { slug: <span class="type">string</span> }
-  searchParams: { [key: <span class="type">string</span>]: <span class="type">string</span> | <span class="type">string</span>[] }
+<span class="kw">interface</span> <span class="type">BlogPageProps</span> {
+  params: <span class="type">Promise</span>&lt;{ slug: <span class="type">string</span> }&gt;
 }
 
-<span class="kw">export default function</span> <span class="fn">BlogPost</span>({ params }: <span class="type">PageProps</span>) {
-  <span class="kw">return</span> &lt;<span class="tag">h1</span>&gt;บทความ: {params.slug}&lt;/<span class="tag">h1</span>&gt;
+<span class="kw">export default async function</span> <span class="fn">BlogPost</span>({ params }: <span class="type">BlogPageProps</span>) {
+  <span class="kw">const</span> { slug } = <span class="kw">await</span> params
+  <span class="kw">return</span> &lt;<span class="tag">h1</span>&gt;บทความ: {slug}&lt;/<span class="tag">h1</span>&gt;
 }
 
-<span class="cm">// generateStaticParams — pre-render</span>
+<span class="cm">// เลือก slug ที่ต้องการ pre-render ตอน build</span>
 <span class="kw">export async function</span> <span class="fn">generateStaticParams</span>() {
-  <span class="kw">const</span> <span class="var">posts</span> = <span class="kw">await</span> <span class="fn">fetchPosts</span>()
-  <span class="kw">return</span> <span class="var">posts</span>.map((<span class="var">p</span>) => ({ slug: <span class="var">p</span>.slug }))
+  <span class="kw">return</span> [{ slug: <span class="str">'hello'</span> }, { slug: <span class="str">'nextjs'</span> }]
 }</pre>
     </div>
     <div class="card">
       <h3>🔗 Link และ Navigation</h3>
-<pre><span class="imp">import</span> <span class="type">Link</span> <span class="kw">from</span> <span class="str">'next/link'</span>
-<span class="imp">import</span> { useRouter, usePathname } <span class="kw">from</span> <span class="str">'next/navigation'</span>
+<pre><span class="str">"use client"</span>
 
-<span class="str">"use client"</span>
+<span class="imp">import</span> <span class="type">Link</span> <span class="kw">from</span> <span class="str">'next/link'</span>
+<span class="imp">import</span> { useRouter, usePathname } <span class="kw">from</span> <span class="str">'next/navigation'</span>
 
 <span class="kw">export default function</span> <span class="fn">Nav</span>() {
   <span class="kw">const</span> <span class="var">router</span> = <span class="fn">useRouter</span>()
@@ -621,7 +627,7 @@ my-app/
       <tr><td><span class="inline-code">error.tsx</span></td><td>Error UI — Client Component เท่านั้น</td></tr>
       <tr><td><span class="inline-code">not-found.tsx</span></td><td>404 Page</td></tr>
       <tr><td><span class="inline-code">route.ts</span></td><td>API Endpoint (แทน pages/api)</td></tr>
-      <tr><td><span class="inline-code">middleware.ts</span></td><td>รันก่อน request ทุกอัน</td></tr>
+      <tr><td><span class="inline-code">proxy.ts</span></td><td>รันก่อน request ที่ตรงเงื่อนไขสำหรับ redirect หรือ rewrite (ชื่อเดิม middleware.ts ถูกเลิกแนะนำ)</td></tr>
     </table>
   </div>
 
@@ -644,11 +650,13 @@ my-app/
 <span class="cm">// app/api/users/[id]/route.ts — Dynamic API</span>
 <span class="kw">export async function</span> <span class="fn">DELETE</span>(
   <span class="var">req</span>: <span class="type">NextRequest</span>,
-  { params }: { params: { id: <span class="type">string</span> } }
+  { params }: { params: <span class="type">Promise</span>&lt;{ id: <span class="type">string</span> }&gt; }
 ) {
-  <span class="kw">await</span> <span class="fn">db</span>.user.delete({ where: { id: +<span class="var">params</span>.id } })
+  <span class="kw">const</span> { id } = <span class="kw">await</span> params
+  <span class="kw">await</span> <span class="fn">db</span>.user.delete({ where: { id: +id } })
   <span class="kw">return</span> <span class="type">NextResponse</span>.json({ success: <span class="kw">true</span> })
 }</pre>
+    <p>ตัวอย่างนี้สมมติว่ามี <span class="inline-code">db</span> และโมเดลผู้ใช้แล้ว ในแอปจริงต้องตรวจสอบ input และสิทธิ์ก่อนแก้ไขข้อมูล</p>
   </div>
 </section>
 
@@ -685,22 +693,12 @@ my-app/
   id: <span class="type">number</span>; title: <span class="type">string</span>; price: <span class="type">number</span>
 }
 
-<span class="cm">// SSG: build time (default)</span>
+<span class="cm">// ระบุ cache ชัดเจน; route อาจถูก pre-render ตอน build</span>
 <span class="kw">async function</span> <span class="fn">getProducts</span>(): <span class="type">Promise</span>&lt;<span class="type">Product</span>[]&gt; {
-  <span class="kw">const</span> <span class="var">res</span> = <span class="kw">await</span> fetch(<span class="str">'https://api.example.com/products'</span>)
+  <span class="kw">const</span> <span class="var">res</span> = <span class="kw">await</span> fetch(<span class="str">'https://api.example.com/products'</span>, { cache: <span class="str">'force-cache'</span> })
   <span class="kw">if</span> (!<span class="var">res</span>.ok) <span class="kw">throw new</span> <span class="fn">Error</span>(<span class="str">'Failed'</span>)
   <span class="kw">return</span> <span class="var">res</span>.json()
 }
-
-<span class="cm">// ISR: revalidate ทุก 60 วินาที</span>
-<span class="kw">const</span> <span class="var">res</span> = <span class="kw">await</span> fetch(<span class="str">'...'</span>, {
-  next: { revalidate: <span class="num">60</span> }
-})
-
-<span class="cm">// SSR: ทุก request</span>
-<span class="kw">const</span> <span class="var">res</span> = <span class="kw">await</span> fetch(<span class="str">'...'</span>, {
-  cache: <span class="str">'no-store'</span>
-})
 
 <span class="kw">export default async function</span> <span class="fn">ProductsPage</span>() {
   <span class="kw">const</span> <span class="var">products</span> = <span class="kw">await</span> <span class="fn">getProducts</span>()
@@ -710,6 +708,11 @@ my-app/
     &lt;/<span class="tag">ul</span>&gt;
   )
 }</pre>
+      <p><span class="inline-code">api.example.com</span> เป็น URL ตัวอย่าง ให้แทนด้วย API จริง ค่าเริ่มต้นของ fetch ไม่ได้ cache ใน Data Cache แต่ route ที่เป็น static อาจถูก pre-render ตอน build ได้</p>
+<pre><span class="cm">// ทางเลือกแทน fetch ใน getProducts (เลือกหนึ่งแบบ)</span>
+fetch(<span class="str">'https://api.example.com/products'</span>, { next: { revalidate: <span class="num">60</span> } }) <span class="cm">// cache และตรวจสอบข้อมูลใหม่หลัง 60 วินาที</span>
+fetch(<span class="str">'https://api.example.com/products'</span>, { cache: <span class="str">'no-store'</span> }) <span class="cm">// ดึงข้อมูลใหม่เมื่อมี request</span></pre>
+      <p>ตัวอย่างนี้ใช้การตั้งค่าแบบปกติของ App Router หากเปิด <span class="inline-code">cacheComponents</span> ให้ศึกษาวิธีใช้ <span class="inline-code">use cache</span> และ Suspense เพิ่มเติม</p>
     </div>
     <div class="card">
       <h3>💻 Client-side Fetch</h3>
@@ -801,7 +804,7 @@ my-app/
   <div class="card">
     <h3>📦 ติดตั้ง</h3>
 <pre>npm install @reduxjs/toolkit react-redux
-npm install --save-dev @types/react-redux</pre>
+<span class="cm"># react-redux มี TypeScript types ในตัว</span></pre>
   </div>
 
   <div class="card">
@@ -859,7 +862,7 @@ npm install --save-dev @types/react-redux</pre>
 <span class="imp">import</span> <span class="var">cartReducer</span> <span class="kw">from</span> <span class="str">'./features/cartSlice'</span>
 <span class="imp">import</span> <span class="var">userReducer</span> <span class="kw">from</span> <span class="str">'./features/userSlice'</span>
 
-<span class="kw">export const</span> <span class="var">store</span> = <span class="fn">configureStore</span>({
+<span class="kw">export const</span> <span class="fn">makeStore</span> = () => <span class="fn">configureStore</span>({
   reducer: {
     counter: <span class="var">counterReducer</span>,
     cart: <span class="var">cartReducer</span>,
@@ -868,8 +871,9 @@ npm install --save-dev @types/react-redux</pre>
 })
 
 <span class="cm">// TypeScript types สำหรับ Store</span>
-<span class="kw">export type</span> <span class="type">RootState</span> = ReturnType&lt;<span class="kw">typeof</span> <span class="var">store</span>.getState&gt;
-<span class="kw">export type</span> <span class="type">AppDispatch</span> = <span class="kw">typeof</span> <span class="var">store</span>.dispatch
+<span class="kw">export type</span> <span class="type">AppStore</span> = ReturnType&lt;<span class="kw">typeof</span> <span class="fn">makeStore</span>&gt;
+<span class="kw">export type</span> <span class="type">RootState</span> = ReturnType&lt;<span class="type">AppStore</span>[<span class="str">'getState'</span>]&gt;
+<span class="kw">export type</span> <span class="type">AppDispatch</span> = <span class="type">AppStore</span>[<span class="str">'dispatch'</span>]
 
 <span class="cm">// Typed hooks — ใช้แทน useSelector/useDispatch ทั่วไป</span>
 <span class="kw">export const</span> useAppDispatch = () => useDispatch&lt;<span class="type">AppDispatch</span>&gt;()
@@ -975,7 +979,7 @@ npm install --save-dev @types/react-redux</pre>
 
   <div class="callout warn">
     <span class="icon">⚠️</span>
-    <div>Next.js App Router ใช้ Server Components เป็น default — <strong>Redux Provider ต้องเป็น Client Component</strong> และ wrap ที่ layout</div>
+    <div>Next.js App Router ใช้ Server Components เป็น default — <strong>Redux Provider ต้องเป็น Client Component</strong> และ wrap ที่ layout โดยสร้าง store ผ่าน factory แยกแต่ละ request เพื่อไม่ให้ state รั่วระหว่างผู้ใช้</div>
   </div>
 
   <div class="card">
@@ -985,13 +989,17 @@ npm install --save-dev @types/react-redux</pre>
 
 <span class="imp">import</span> { <span class="type">ReactNode</span>, useRef } <span class="kw">from</span> <span class="str">'react'</span>
 <span class="imp">import</span> { <span class="type">Provider</span> } <span class="kw">from</span> <span class="str">'react-redux'</span>
-<span class="imp">import</span> { store } <span class="kw">from</span> <span class="str">'./index'</span>
+<span class="imp">import</span> { makeStore } <span class="kw">from</span> <span class="str">'./index'</span>
+<span class="imp">import</span> <span class="kw">type</span> { AppStore } <span class="kw">from</span> <span class="str">'./index'</span>
 
 <span class="kw">export default function</span> <span class="fn">StoreProvider</span>({ children }: { children: <span class="type">ReactNode</span> }) {
-  <span class="kw">return</span> &lt;<span class="type">Provider</span> store={store}&gt;{children}&lt;/<span class="type">Provider</span>&gt;
+  <span class="kw">const</span> storeRef = useRef&lt;AppStore | <span class="kw">null</span>&gt;(<span class="kw">null</span>)
+  <span class="kw">if</span> (!storeRef.current) storeRef.current = makeStore()
+  <span class="kw">return</span> &lt;<span class="type">Provider</span> store={storeRef.current}&gt;{children}&lt;/<span class="type">Provider</span>&gt;
 }
 
 <span class="cm">// src/app/layout.tsx</span>
+<span class="imp">import</span> <span class="kw">type</span> { ReactNode } <span class="kw">from</span> <span class="str">'react'</span>
 <span class="imp">import</span> <span class="var">StoreProvider</span> <span class="kw">from</span> <span class="str">'@/store/StoreProvider'</span>
 
 <span class="kw">export default function</span> <span class="fn">RootLayout</span>({ children }: { children: <span class="type">ReactNode</span> }) {
@@ -1239,11 +1247,191 @@ npm install --save-dev @types/react-redux</pre>
   </div>
 </section>
 
+<section id="nextjs-styling">
+  <div class="chapter-header"><div class="ch-num">10</div><div><h2>การจัด Style ใน Next.js</h2><p>ตั้งแต่ CSS พื้นฐานจนถึง Tailwind, Sass และ CSS-in-JS</p></div></div>
+  <div class="callout info"><span class="icon">📌</span><div>ตัวอย่างใช้ Next.js 16, App Router และ TypeScript โดยมี <span class="inline-code">src/app/</span> ตามโครงสร้างในบทที่ 3 แต่ละตัวอย่างเป็นทางเลือกแยกกัน สามารถผสมวิธีที่เหมาะกับงานได้</div></div>
+<div class="card"><h3>🧭 เลือกวิธีไหนดี?</h3>
+<table>
+<tr><th>วิธี</th><th>เหมาะกับ</th><th>ขอบเขต / สิ่งที่ต้องเตรียม</th></tr>
+<tr><td>Global CSS / CSS ภายนอก</td><td>พื้นฐานทั้งเว็บ, reset, design tokens หรือ CSS จากแพ็กเกจ</td><td>กระทบทั้งเว็บ ต้องระวังชื่อชนกัน</td></tr>
+<tr><td>CSS Modules</td><td>สไตล์เฉพาะ component</td><td>ชื่อ class ถูกจำกัดขอบเขตอัตโนมัติ ไม่ต้องติดตั้งเพิ่ม</td></tr>
+<tr><td>Inline style</td><td>ค่าที่เปลี่ยนตาม props หรือข้อมูล</td><td>อยู่บน element; ไม่รองรับ pseudo-class หรือ media query โดยตรง</td></tr>
+<tr><td>Tailwind CSS</td><td>ประกอบหน้าด้วย utility classes</td><td>ต้องตั้งค่า Tailwind; template ที่เลือก Tailwind มีให้แล้ว</td></tr>
+<tr><td>Sass / SCSS</td><td>ต้องการตัวแปร, nesting และ mixin ตอนคอมไพล์</td><td>ติดตั้ง sass; ใช้ร่วมกับ CSS Modules ได้</td></tr>
+<tr><td>CSS-in-JS</td><td>สไตล์ที่ผูกกับ component และ props</td><td>ตรวจสอบการรองรับ App Router และการตั้งค่า SSR ของแต่ละไลบรารี</td></tr>
+</table>
+</div>
+<div class="card"><h3>1. Global CSS — ใช้ร่วมกันทั้งแอป</h3>
+<p>ใส่กฎพื้นฐานและ CSS variables ไว้ใน <span class="inline-code">globals.css</span> แล้ว import ใน root layout ซึ่งครอบทุกหน้า กฎเหล่านี้เป็น global จึงควรตั้งชื่อให้ชัดเจน</p><pre><span class="cm">/* src/app/globals.css */</span>
+:root { <span class="type">--brand</span>: <span class="num">#2563eb</span>; <span class="type">--surface</span>: <span class="num">#f3f4f6</span>; }
+* { <span class="attr">box-sizing</span>: border-box; }
+body { <span class="attr">margin</span>: <span class="num">0</span>; <span class="attr">font-family</span>: sans-serif; <span class="attr">background</span>: var(<span class="type">--surface</span>); }
+a { <span class="attr">color</span>: var(<span class="type">--brand</span>); }
+.site-title { <span class="attr">color</span>: var(<span class="type">--brand</span>); }</pre><pre><span class="cm">// src/app/layout.tsx</span>
+<span class="kw">import</span> <span class="str">'./globals.css'</span>
+<span class="kw">import</span> <span class="kw">type</span> { <span class="type">ReactNode</span> } <span class="kw">from</span> <span class="str">'react'</span>
+
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> RootLayout({ children }: { <span class="attr">children</span>: <span class="type">ReactNode</span> }) {
+  <span class="kw">return</span> <span class="tag">&lt;html</span> lang=<span class="str">"th"</span>&gt;<span class="tag">&lt;body</span>&gt;{children}<span class="tag">&lt;/body</span>&gt;<span class="tag">&lt;/html</span>&gt;
+}</pre><pre><span class="cm">// src/app/page.tsx</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Home() {
+  <span class="kw">return</span> <span class="tag">&lt;h1</span> className=<span class="str">"site-title"</span>&gt;สวัสดี Next.js<span class="tag">&lt;/h1</span>&gt;
+}</pre><p>สำหรับ Pages Router ให้นำเข้า global CSS ใน <span class="inline-code">pages/_app.tsx</span> แทน หากเปิด Tailwind อยู่ ให้คง <span class="inline-code">@import "tailwindcss";</span> ในไฟล์ global ด้วย</p>
+</div>
+<div class="card"><h3>2. CSS Modules — แยก style ราย component</h3>
+<p>ตั้งชื่อไฟล์ลงท้าย <span class="inline-code">.module.css</span> แล้ว import เป็น object Next.js จะสร้างชื่อ class เฉพาะ ช่วยลดปัญหาชื่อชนกัน ใช้ได้ทั้ง Server และ Client Components</p><pre><span class="cm">/* src/components/Card.module.css */</span>
+.card { <span class="attr">padding</span>: <span class="num">24px</span>; <span class="attr">border-radius</span>: <span class="num">12px</span>; <span class="attr">background</span>: white; }
+.title { <span class="attr">color</span>: <span class="num">#1d4ed8</span>; }
+.<span class="attr">card</span>:hover { <span class="attr">box-shadow</span>: <span class="num">0</span> <span class="num">4px</span> <span class="num">16px</span> <span class="num">#0002</span>; }
+<span class="kw">@media</span> (<span class="attr">max-width</span>: <span class="num">600px</span>) { .card { <span class="attr">padding</span>: <span class="num">16px</span>; } }</pre><pre><span class="cm">// src/components/Card.tsx</span>
+<span class="kw">import</span> styles <span class="kw">from</span> <span class="str">'./Card.module.css'</span>
+
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Card({ title }: { <span class="attr">title</span>: <span class="type">string</span> }) {
+  <span class="kw">return</span> <span class="tag">&lt;article</span> className={styles.card}&gt;
+    <span class="tag">&lt;h2</span> className={styles.title}&gt;{title}<span class="tag">&lt;/h2</span>&gt;
+  <span class="tag">&lt;/article</span>&gt;
+}</pre><pre><span class="cm">// src/app/page.tsx</span>
+<span class="kw">import</span> Card <span class="kw">from</span> <span class="str">'@/components/Card'</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Home() {
+  <span class="kw">return</span> <span class="tag">&lt;Card</span> title=<span class="str">"เรียนรู้ CSS Modules"</span> /&gt;
+}</pre><p>CSS Modules จำกัดชื่อ class ไม่ได้แยก DOM หรือป้องกันการสืบทอด CSS ทั้งหมด</p>
+</div>
+<div class="card"><h3>3. Inline style และ class แบบมีเงื่อนไข</h3>
+<p>ใช้ object กับ <span class="inline-code">style</span>: ชื่อ property เป็น camelCase เช่น <span class="inline-code">backgroundColor</span> และตัวเลขส่วนใหญ่มีหน่วย px โดยอัตโนมัติ เหมาะกับค่าที่ได้จากข้อมูล</p><pre><span class="cm">// src/components/Progress.tsx</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Progress({ value }: { <span class="attr">value</span>: <span class="type">number</span> }) {
+  <span class="kw">const</span> percent = Math.max(<span class="num">0</span>, Math.min(<span class="num">100</span>, value))
+  <span class="kw">return</span> <span class="tag">&lt;div</span> role=<span class="str">"progressbar"</span> aria-label=<span class="str">"ความคืบหน้า"</span>
+    aria-valuenow={percent} aria-valuemin={<span class="num">0</span>} aria-valuemax={<span class="num">100</span>}&gt;
+    <span class="tag">&lt;div</span> style={{ <span class="attr">width</span>: <span class="str">`${percent}%`</span>, <span class="attr">backgroundColor</span>: <span class="str">'#2563eb'</span>, <span class="attr">height</span>: <span class="num">12</span> }} /&gt;
+  <span class="tag">&lt;/div</span>&gt;
+}</pre><pre><span class="cm">// เลือก class ตาม props (ใช้ร่วมกับ CSS Modules ได้)</span>
+<span class="kw">import</span> styles <span class="kw">from</span> <span class="str">'./Button.module.css'</span>
+<span class="kw">export</span> <span class="kw">function</span> Button({ primary }: { <span class="attr">primary</span>: <span class="type">boolean</span> }) {
+  <span class="kw">const</span> className = <span class="str">`${styles.button} ${primary ? styles.primary : ''}`</span>
+  <span class="kw">return</span> <span class="tag">&lt;button</span> className={className}&gt;บันทึก<span class="tag">&lt;/button</span>&gt;
+}</pre><pre><span class="cm">/* src/components/Button.module.css */</span>
+.button { <span class="attr">padding</span>: <span class="num">8px</span> <span class="num">16px</span>; <span class="attr">border</span>: <span class="num">1px</span> solid <span class="num">#555</span>; }
+.primary { <span class="attr">background</span>: <span class="num">#2563eb</span>; <span class="attr">color</span>: white; }</pre><p>สำหรับ hover, focus และ responsive ให้ใช้ CSS หรือ utility classes ควบคู่กัน; ถ้าต้องตอบสนองต่อ state หรือ event ให้ประกาศ <span class="inline-code">'use client'</span> ในไฟล์ component นั้น</p>
+</div>
+<div class="card"><h3>4. Tailwind CSS — utility classes</h3>
+<p>หากสร้างโปรเจกต์ด้วย <span class="inline-code">--tailwind</span> แล้วข้ามขั้นติดตั้งได้ ตัวอย่างนี้ใช้ Tailwind CSS v4; ในโปรเจกต์ที่ยังไม่มี ให้ตั้งค่าดังนี้</p><pre><span class="kw">npm</span> <span class="kw">install</span> -D tailwindcss <span class="kw">@tailwindcss</span>/postcss postcss</pre><pre><span class="cm">// postcss.config.mjs</span>
+<span class="kw">export</span> <span class="kw">default</span> { <span class="attr">plugins</span>: { <span class="str">'@tailwindcss/postcss'</span>: {} } }</pre><pre><span class="cm">/* src/app/globals.css */</span>
+<span class="kw">@import</span> <span class="str">"tailwindcss"</span>;</pre><p>ตรวจสอบว่า root layout import <span class="inline-code">./globals.css</span> แล้ว จากนั้นใช้ utility classes ใน JSX ได้ทั้ง Server และ Client Components</p><pre><span class="cm">// src/app/page.tsx</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Home() {
+  <span class="kw">return</span> <span class="tag">&lt;main</span> className=<span class="str">"mx-auto max-w-xl p-6"</span>&gt;
+    <span class="tag">&lt;h1</span> className=<span class="str">"text-3xl font-bold text-blue-700"</span>&gt;สวัสดี Tailwind<span class="tag">&lt;/h1</span>&gt;
+    <span class="tag">&lt;p</span> className=<span class="str">"mt-2 text-gray-600"</span>&gt;ปรับหน้าจอและสถานะด้วย utility<span class="tag">&lt;/p</span>&gt;
+    <span class="tag">&lt;button</span> className=<span class="str">"mt-4 rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 sm:px-6"</span>&gt;
+      เริ่มเรียน
+    <span class="tag">&lt;/button</span>&gt;
+  <span class="tag">&lt;/main</span>&gt;
+}</pre><p><span class="inline-code">hover:</span> ใช้กับสถานะเมาส์ และ <span class="inline-code">sm:</span> เริ่มทำงานที่ breakpoint ขนาดเล็กขึ้นไป เขียนชื่อ class แบบเต็ม เช่น <span class="inline-code">active ? 'bg-blue-600' : 'bg-gray-600'</span> เพื่อให้ Tailwind ตรวจพบ อย่าสร้างชื่อแบบ <span class="inline-code">`bg-${color}-600`</span></p>
+</div>
+<div class="card"><h3>5. Sass / SCSS — CSS ที่มีตัวแปรและ nesting</h3>
+<p>ติดตั้ง Sass ก่อน แล้วใช้ <span class="inline-code">.scss</span> สำหรับ global หรือ <span class="inline-code">.module.scss</span> สำหรับ component; ตัวแปร Sass ถูกแทนค่าตอน build ส่วน CSS variables เปลี่ยนค่าใน browser ได้</p><pre><span class="kw">npm</span> <span class="kw">install</span> -D sass</pre><pre><span class="cm">/* src/components/Notice.module.scss */</span>
+<span class="type">$accent</span>: <span class="num">#047857</span>;
+.notice {
+  <span class="attr">border-left</span>: <span class="num">4px</span> solid <span class="type">$accent</span>;
+  <span class="attr">padding</span>: <span class="num">1rem</span>;
+  h2 { <span class="attr">color</span>: <span class="type">$accent</span>; }
+  &amp;:hover { <span class="attr">background</span>: <span class="num">#ecfdf5</span>; }
+}</pre><pre><span class="cm">// src/components/Notice.tsx</span>
+<span class="kw">import</span> styles <span class="kw">from</span> <span class="str">'./Notice.module.scss'</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Notice() {
+  <span class="kw">return</span> <span class="tag">&lt;div</span> className={styles.notice}&gt;<span class="tag">&lt;h2</span>&gt;บันทึกสำเร็จ<span class="tag">&lt;/h2</span>&gt;<span class="tag">&lt;/div</span>&gt;
+}</pre>
+</div>
+<div class="card"><h3>6. CSS จากแพ็กเกจภายนอก</h3>
+<p>ตัวอย่างนำ CSS ของ Bootstrap มาใช้ใน App Router โดยโหลด CSS อย่างเดียว ส่วน JavaScript ที่เพิ่มพฤติกรรมของ Bootstrap ต้องตั้งค่าแยกตามเอกสารของแพ็กเกจ</p><pre><span class="kw">npm</span> <span class="kw">install</span> bootstrap</pre><pre><span class="cm">// src/app/layout.tsx</span>
+<span class="kw">import</span> <span class="str">'bootstrap/dist/css/bootstrap.min.css'</span>
+<span class="kw">import</span> <span class="str">'./globals.css'</span> <span class="cm">// กฎของเรา: ตรวจสอบลำดับและ specificity</span>
+<span class="kw">import</span> <span class="kw">type</span> { <span class="type">ReactNode</span> } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> RootLayout({ children }: { <span class="attr">children</span>: <span class="type">ReactNode</span> }) {
+  <span class="kw">return</span> <span class="tag">&lt;html</span> lang=<span class="str">"th"</span>&gt;<span class="tag">&lt;body</span>&gt;{children}<span class="tag">&lt;/body</span>&gt;<span class="tag">&lt;/html</span>&gt;
+}</pre><pre><span class="cm">// ใช้ใน component</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Home() {
+  <span class="kw">return</span> <span class="tag">&lt;button</span> className=<span class="str">"btn btn-primary"</span>&gt;บันทึก<span class="tag">&lt;/button</span>&gt;
+}</pre><p>CSS ของแพ็กเกจอาจกระทบทั้งเว็บ และอาจชนกับ reset หรือ CSS ของ Tailwind ควรตรวจผลใน production build ด้วย</p>
+</div>
+<div class="card"><h3>7. CSS-in-JS — styled-components</h3>
+<p>ตัวอย่างใช้ styled-components v6 ใน Client Component พร้อม registry สำหรับ SSR และ streaming โดยให้รวมการตั้งค่านี้กับไฟล์เดิมของโปรเจกต์</p><pre><span class="kw">npm</span> <span class="kw">install</span> styled-components</pre><pre><span class="cm">// next.config.ts</span>
+<span class="kw">import</span> <span class="kw">type</span> { <span class="type">NextConfig</span> } <span class="kw">from</span> <span class="str">'next'</span>
+<span class="kw">const</span> <span class="attr">nextConfig</span>: <span class="type">NextConfig</span> = { <span class="attr">compiler</span>: { <span class="attr">styledComponents</span>: <span class="kw">true</span> } }
+<span class="kw">export</span> <span class="kw">default</span> nextConfig</pre><pre><span class="cm">// src/lib/StyledComponentsRegistry.tsx</span>
+<span class="str">'use client'</span>
+<span class="kw">import</span> { useState, <span class="kw">type</span> <span class="type">ReactNode</span> } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> { useServerInsertedHTML } <span class="kw">from</span> <span class="str">'next/navigation'</span>
+<span class="kw">import</span> { ServerStyleSheet, StyleSheetManager } <span class="kw">from</span> <span class="str">'styled-components'</span>
+
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> StyledComponentsRegistry({ children }: { <span class="attr">children</span>: <span class="type">ReactNode</span> }) {
+  <span class="kw">const</span> [sheet] = useState(() =&gt; <span class="kw">new</span> ServerStyleSheet())
+  useServerInsertedHTML(() =&gt; {
+    <span class="kw">const</span> styles = sheet.getStyleElement()
+    sheet.instance.clearTag()
+    <span class="kw">return</span> &lt;&gt;{styles}&lt;/&gt;
+  })
+  <span class="kw">if</span> (<span class="kw">typeof</span> window !== <span class="str">'undefined'</span>) <span class="kw">return</span> &lt;&gt;{children}&lt;/&gt;
+  <span class="kw">return</span> <span class="tag">&lt;StyleSheetManager</span> sheet={sheet.instance}&gt;{children}<span class="tag">&lt;/StyleSheetManager</span>&gt;
+}</pre><pre><span class="cm">// src/app/layout.tsx</span>
+<span class="kw">import</span> <span class="str">'./globals.css'</span>
+<span class="kw">import</span> <span class="kw">type</span> { <span class="type">ReactNode</span> } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">import</span> StyledComponentsRegistry <span class="kw">from</span> <span class="str">'@/lib/StyledComponentsRegistry'</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> RootLayout({ children }: { <span class="attr">children</span>: <span class="type">ReactNode</span> }) {
+  <span class="kw">return</span> <span class="tag">&lt;html</span> lang=<span class="str">"th"</span>&gt;<span class="tag">&lt;body</span>&gt;
+    <span class="tag">&lt;StyledComponentsRegistry</span>&gt;{children}<span class="tag">&lt;/StyledComponentsRegistry</span>&gt;
+  <span class="tag">&lt;/body</span>&gt;<span class="tag">&lt;/html</span>&gt;
+}</pre><pre><span class="cm">// src/components/SaveButton.tsx</span>
+<span class="str">'use client'</span>
+<span class="kw">import</span> styled <span class="kw">from</span> <span class="str">'styled-components'</span>
+<span class="kw">const</span> Button = styled.button<span class="str">`
+  padding: 0.5rem 1rem;
+  color: white;
+  background: #2563eb;
+  &amp;:hover { background: #1d4ed8; }
+`</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> SaveButton() { <span class="kw">return</span> <span class="tag">&lt;Button</span>&gt;บันทึก<span class="tag">&lt;/Button</span>&gt; }</pre><h4>อีกทางเลือก: styled-jsx</h4>
+<p>ตั้ง <span class="inline-code">StyledJsxRegistry</span> และครอบ root layout ตาม <a href="https://nextjs.org/docs/app/guides/css-in-js">คู่มือ CSS-in-JS</a> ก่อนใช้งาน จากนั้นประกาศ style ใน Client Component ดังนี้:</p>
+<pre><span class="cm">// src/components/Badge.tsx</span>
+<span class="str">'use client'</span>
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> Badge() {
+  <span class="kw">return</span> &lt;&gt;
+    <span class="tag">&lt;span</span> className=<span class="str">"badge"</span>&gt;ใหม่<span class="tag">&lt;/span</span>&gt;
+    <span class="tag">&lt;style</span> jsx&gt;{<span class="str">`
+      .badge { padding: 4px 8px; color: white; background: #047857; }
+    `</span>}<span class="tag">&lt;/style</span>&gt;
+  &lt;/&gt;
+}</pre>
+<p>style ในตัวอย่างจำกัดขอบเขตอยู่ใน component ส่วน Emotion และ UI libraries ให้ตรวจสอบการรองรับเวอร์ชันและคู่มือ App Router ของไลบรารีก่อนใช้</p>
+</div>
+<div class="card"><h3>8. ฟอนต์, responsive และธีม</h3>
+<p><span class="inline-code">next/font</span> ช่วยจัดการฟอนต์และใช้ร่วมกับวิธีจัด style ข้างต้นได้ ตัวอย่างใช้ฟอนต์ที่รองรับภาษาไทย</p><pre><span class="cm">// src/app/layout.tsx</span>
+<span class="kw">import</span> <span class="str">'./globals.css'</span>
+<span class="kw">import</span> { Noto_Sans_Thai } <span class="kw">from</span> <span class="str">'next/font/google'</span>
+<span class="kw">import</span> <span class="kw">type</span> { <span class="type">ReactNode</span> } <span class="kw">from</span> <span class="str">'react'</span>
+<span class="kw">const</span> font = Noto_Sans_Thai({ <span class="attr">subsets</span>: [<span class="str">'thai'</span>, <span class="str">'latin'</span>] })
+<span class="kw">export</span> <span class="kw">default</span> <span class="kw">function</span> RootLayout({ children }: { <span class="attr">children</span>: <span class="type">ReactNode</span> }) {
+  <span class="kw">return</span> <span class="tag">&lt;html</span> lang=<span class="str">"th"</span>&gt;<span class="tag">&lt;body</span> className={font.className}&gt;{children}<span class="tag">&lt;/body</span>&gt;<span class="tag">&lt;/html</span>&gt;
+}</pre><p>ตัวอย่างธีมตามการตั้งค่าระบบและ responsive CSS สามารถอยู่ใน global CSS หรือ CSS Module ได้</p><pre><span class="cm">/* src/app/globals.css */</span>
+:root { <span class="type">--bg</span>: <span class="num">#fff</span>; <span class="type">--text</span>: <span class="num">#172033</span>; }
+<span class="kw">@media</span> (<span class="attr">prefers-color-scheme</span>: dark) {
+  :root { <span class="type">--bg</span>: <span class="num">#111827</span>; <span class="type">--text</span>: <span class="num">#f9fafb</span>; }
+}
+body { <span class="attr">background</span>: var(<span class="type">--bg</span>); <span class="attr">color</span>: var(<span class="type">--text</span>); }
+.container { <span class="attr">width</span>: min(<span class="num">100</span>% - <span class="num">2rem</span>, <span class="num">72rem</span>); <span class="attr">margin-inline</span>: auto; }
+<span class="kw">@media</span> (<span class="attr">min-width</span>: <span class="num">768px</span>) { .container { <span class="attr">padding-inline</span>: <span class="num">1rem</span>; } }
+:focus-visible { <span class="attr">outline</span>: <span class="num">3px</span> solid <span class="num">#2563eb</span>; <span class="attr">outline-offset</span>: <span class="num">3px</span>; }</pre><p>การเปลี่ยนธีมด้วยปุ่มต้องจัดการ state เพิ่มเติม; ตรวจสีและ focus ให้มองเห็นได้ทั้งสองธีม และรัน <span class="inline-code">npm run build</span> เพื่อตรวจลำดับ CSS ใน production</p>
+</div>
+<div class="card"><h3>📝 แบบฝึกหัด</h3>
+<ol><li>สร้างหน้าโปรไฟล์ที่ใช้ global CSS กำหนดสีพื้นฐานและ CSS Module สำหรับการ์ด</li><li>ทำปุ่มสองสถานะด้วย conditional class แล้วเพิ่ม hover และ focus-visible</li><li>สร้างการ์ดเดียวกันด้วย Tailwind จากนั้นปรับให้แสดงผลได้ทั้งมือถือและเดสก์ท็อป</li><li>เพิ่ม SCSS variable หรือธีมตามระบบ แล้วตรวจหน้าด้วย <span class="inline-code">npm run build</span></li></ol><p>อ่านเพิ่มเติม: <a href="https://nextjs.org/docs/app/getting-started/css">CSS ใน App Router</a> · <a href="https://nextjs.org/docs/app/guides/sass">Sass</a> · <a href="https://nextjs.org/docs/app/guides/css-in-js">CSS-in-JS</a> · <a href="https://nextjs.org/docs/app/getting-started/fonts">Fonts</a></p>
+</div>
+</section>
+
 </div><!-- end .container -->
 
 <footer>
   <strong>สื่อการสอน Next.js + Redux Toolkit + TypeScript</strong><br>
-  ครอบคลุม TypeScript Types · React Components · Next.js App Router · Redux Toolkit · RTK Query · Best Practices
+  ครอบคลุม TypeScript Types · React Components · Next.js 16 App Router · Styling · Redux Toolkit · RTK Query · Best Practices<br>
+  อ้างอิง: <a href="https://nextjs.org/docs/app">Next.js App Router</a> · <a href="https://nextjs.org/docs/app/guides/upgrading/version-16">อัปเกรดเป็น Next.js 16</a> · <a href="https://redux.js.org/usage/nextjs">Redux กับ Next.js</a>
 </footer>
 
 <script>

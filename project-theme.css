@@ -4,6 +4,14 @@ body { line-height: 1.8; }
 a, button, summary { transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
 :focus-visible { outline: 3px solid #4bb5ac; outline-offset: 3px; }
 pre, .code-block, .code-body { max-width: 100%; tab-size: 4; }
+/* Keep code monospaced and distinct from the Chakra Petch interface. */
+body pre, body code, body kbd, body samp,
+body .code-block, body .code-body, body .inline-code, body .ic,
+body .spec-code, body .tree, body .file-tree, body .cmd-card .cmd-name,
+body .artisan-cmd code {
+  font-family: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
+  font-weight: 600;
+}
 img, svg { max-width: 100%; }
 nav { scrollbar-width: thin; }
 section { scroll-margin-top: 5rem; }
@@ -46,4 +54,31 @@ body.theme-home { --bg-color: #f3f6f3; --card-bg: #fff; --card-border: #dbe6e0; 
   .theme-home .card { padding: 1.35rem; }
 }
 
+}
+
+/* Small screens: keep the reading column comfortable and isolate wide content. */
+@media screen and (max-width: 600px) {
+  body:not(.theme-home) { font-size: 16px; line-height: 1.8; }
+  body:not(.theme-home) .hero { padding: 2.75rem 1rem 2.5rem; }
+  body:not(.theme-home) .hero h1 { font-size: clamp(1.8rem, 8vw, 2.5rem); line-height: 1.3; overflow-wrap: anywhere; }
+  body:not(.theme-home) .hero p { font-size: 1rem; }
+  body:not(.theme-home) .container { padding-left: 1rem; padding-right: 1rem; }
+  body:not(.theme-home) .grid-2, body:not(.theme-home) .grid-3,
+  body:not(.theme-home) .compare { grid-template-columns: minmax(0, 1fr); }
+  .grid-2 > *, .grid-3 > *, .compare > *, .layout > *, .card { min-width: 0; }
+  body:not(.theme-home) .card { padding: 1.125rem; }
+  body:not(.theme-home) .chapter-header { padding: 1.125rem; gap: .75rem; }
+  body:not(.theme-home) .chapter-header h2 { font-size: 1.2rem; line-height: 1.4; overflow-wrap: anywhere; }
+  body:not(.theme-home) .ch-num { font-size: 2rem; min-width: 2.25rem; }
+  body:not(.theme-home) .section { padding-block: 2.5rem; }
+  body:not(.theme-home) .section-title { font-size: 1.45rem; line-height: 1.4; }
+  .nav-sticky, body.theme-dark > nav { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .nav-sticky a, body.theme-dark > nav a { flex-shrink: 0; display: inline-flex; align-items: center; min-height: 44px; padding: .65rem .8rem; font-size: .9rem; }
+  body:not(.theme-home) pre, body:not(.theme-home) .code-body,
+  body:not(.theme-home) .code-block { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body:not(.theme-home) pre, body:not(.theme-home) .code-body { font-size: .875rem; line-height: 1.7; }
+  body:not(.theme-home) pre code { font-size: inherit; }
+  body:not(.theme-home) :not(pre) > code { overflow-wrap: anywhere; }
+  body:not(.theme-home) table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  body:not(.theme-home) th, body:not(.theme-home) td { padding: .65rem .75rem; }
 }
